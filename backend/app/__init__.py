@@ -2,6 +2,7 @@
 
 from flask import Flask
 
+from . import penyimpanan
 from .config import muat_konfigurasi
 from .routes import daftarkan_blueprint
 
@@ -19,5 +20,6 @@ def create_app(konfigurasi_tambahan: dict | None = None) -> Flask:
     # Mempertahankan urutan key JSON sesuai urutan penulisan.
     app.json.sort_keys = False
 
+    penyimpanan.init_app(app)
     daftarkan_blueprint(app)
     return app
