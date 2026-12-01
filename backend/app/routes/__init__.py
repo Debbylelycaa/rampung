@@ -2,9 +2,9 @@
 
 from flask import Flask
 
-from . import umum
+from . import auth, umum
 
 
 def daftarkan_blueprint(app: Flask) -> None:
-    for modul in (umum,):
+    for modul in (umum, auth):
         app.register_blueprint(modul.bp)
