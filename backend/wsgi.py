@@ -1,7 +1,7 @@
 """Titik masuk aplikasi.
 
-Development : python wsgi.py
-Production  : gunicorn --bind 0.0.0.0:5000 wsgi:app
+Jalankan dengan perintah python wsgi.py untuk pengembangan
+dan gunicorn --bind 0.0.0.0:5000 wsgi:app untuk produksi.
 """
 
 from app import create_app

@@ -8,7 +8,7 @@ from ..errors import ApiError
 
 
 def ambil_json() -> dict:
-    """Mengambil body JSON dari request; body kosong diasumsikan sebagai dictionary kosong."""
+    """Mengambil body JSON dari request dan menganggap body kosong sebagai dictionary kosong."""
     data = request.get_json(silent=True)
     if data is None:
         return {}

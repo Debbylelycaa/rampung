@@ -41,7 +41,7 @@ class TidakDitemukan(ApiError):
 
 
 def daftarkan_penanganan_error(app: Flask) -> None:
-    """Mengubah seluruh error menjadi respons JSON berbentuk {"pesan": ...}."""
+    """Mengubah seluruh error menjadi respons JSON yang berisi field pesan."""
 
     @app.errorhandler(ApiError)
     def tangani_api_error(error: ApiError):

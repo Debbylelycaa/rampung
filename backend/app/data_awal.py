@@ -69,7 +69,7 @@ def buat_data_awal() -> dict[str, list[dict]]:
             {"id": 8, "tugas_id": 4, "deskripsi": "Format file .pptx", "terpenuhi": True, "dicentang_oleh": 1},
             {"id": 9, "tugas_id": 4, "deskripsi": "Maksimal 10 slide", "terpenuhi": True, "dicentang_oleh": 3},
         ],
-        # Status bagian kerja: belum, sedang, atau selesai.
+        # Status bagian kerja berupa belum, sedang, atau selesai.
         "bagian_kerja": [
             {"id": 1, "tugas_id": 1, "pengguna_id": 1, "judul": "Soal 1 dan koordinasi", "status": "selesai"},
             {"id": 2, "tugas_id": 1, "pengguna_id": 2, "judul": "Soal 2 – Rancangan aplikasi", "status": "selesai"},

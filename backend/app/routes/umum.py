@@ -7,5 +7,5 @@ bp = Blueprint("umum", __name__, url_prefix="/api")
 
 @bp.get("/health")
 def health():
-    """Memeriksa bahwa server berjalan; juga sebagai health check load balancer."""
+    """Memeriksa bahwa server berjalan sekaligus menjadi health check load balancer."""
     return jsonify(status="ok")

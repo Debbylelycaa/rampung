@@ -13,7 +13,7 @@ _kunci = threading.Lock()
 
 
 class Koleksi:
-    """Kumpulan data satu entitas yang disimpan sebagai dictionary {id: data}."""
+    """Kumpulan data satu entitas yang disimpan sebagai dictionary dengan id sebagai kunci."""
 
     def __init__(self, data_awal: list[dict]):
         self._data = {item["id"]: copy.deepcopy(item) for item in data_awal}
@@ -44,7 +44,7 @@ class Koleksi:
             return dict(item)
 
     def ubah(self, id_data: int, perubahan: dict) -> dict | None:
-        """Memperbarui sebagian field data; mengembalikan None jika data tidak ada."""
+        """Memperbarui sebagian field data dan mengembalikan None jika data tidak ada."""
         with _kunci:
             item = self._data.get(id_data)
             if item is None:
@@ -53,7 +53,7 @@ class Koleksi:
             return dict(item)
 
     def hapus(self, id_data: int) -> bool:
-        """Menghapus data; mengembalikan False jika data tidak ada."""
+        """Menghapus data dan mengembalikan False jika data tidak ada."""
         with _kunci:
             return self._data.pop(id_data, None) is not None
 
