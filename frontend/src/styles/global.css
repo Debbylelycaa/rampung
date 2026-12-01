@@ -1,0 +1,89 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-isi);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--teks-isi);
+  background: var(--warna-putih);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latar putih dengan gradasi warna samar sesuai desain Figma. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(520px circle at 8% 4%, var(--blob-biru), transparent 70%),
+    radial-gradient(460px circle at 96% 38%, var(--blob-lilac), transparent 70%),
+    radial-gradient(420px circle at 40% 104%, var(--blob-mint), transparent 70%);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-judul);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--teks-utama);
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--warna-biru-600);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Elemen form mewarisi font halaman, bukan font bawaan browser. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Kelas utilitas teks */
+.teks-redup {
+  font-size: 13px;
+  color: var(--teks-redup);
+}
+
+.teks-bahaya {
+  color: var(--status-bahaya);
+}
