@@ -13,7 +13,7 @@ export default function IconButton({ icon: Icon, label, variant = 'default', cla
       className={cx(styles.iconButton, styles[variant], className)}
       {...props}
     >
-      <Icon size={16} aria-hidden="true" />
+      <Icon size={17} aria-hidden="true" />
     </button>
   );
 }

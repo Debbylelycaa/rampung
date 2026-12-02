@@ -25,7 +25,7 @@ export default function InputField({ label, icon: Icon, error, type = 'text', id
       )}
 
       <div className={cx(styles.control, error && styles.hasError)}>
-        {Icon && <Icon size={18} aria-hidden="true" className={styles.icon} />}
+        {Icon && <Icon size={19} aria-hidden="true" className={styles.icon} />}
         <input
           id={inputId}
           type={inputType}
@@ -41,7 +41,7 @@ export default function InputField({ label, icon: Icon, error, type = 'text', id
             onClick={() => setIsPasswordVisible((visible) => !visible)}
             aria-label={isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'}
           >
-            {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
+            {isPasswordVisible ? <EyeOff size={19} /> : <Eye size={19} />}
           </button>
         )}
       </div>

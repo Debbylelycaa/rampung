@@ -1,10 +1,10 @@
 .field {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-body);
 }
@@ -12,25 +12,29 @@
 .control {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid transparent;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
   background: var(--color-input);
   color: var(--text-muted);
   transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .control:focus-within {
   border-color: var(--color-blue-300);
   background: var(--color-white);
+  box-shadow: 0 0 0 4px var(--color-blue-50);
 }
 
-.hasError {
+.hasError,
+.hasError:focus-within {
   border-color: var(--status-danger);
+  box-shadow: none;
 }
 
 .icon {
@@ -43,7 +47,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-primary);
 }
 
