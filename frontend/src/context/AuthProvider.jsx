@@ -39,8 +39,8 @@ export default function AuthProvider({ children }) {
   const login = useCallback(async (identitas, password) => {
     const result = await authApi.login(identitas, password);
     tokenStorage.set(result.token);
-    setUser(result.pengguna);
-    return result.pengguna;
+    setUser(result.user);
+    return result.user;
   }, []);
 
   const value = useMemo(

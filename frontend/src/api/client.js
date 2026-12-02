@@ -71,7 +71,7 @@ async function request(path, { method = 'GET', body } = {}) {
     if (response.status === 401 && token) {
       window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     }
-    throw new ApiError(payload.pesan ?? 'Terjadi kesalahan. Silakan coba lagi.', response.status);
+    throw new ApiError(payload.message ?? 'Terjadi kesalahan. Silakan coba lagi.', response.status);
   }
 
   return payload.data;
