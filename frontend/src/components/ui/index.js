@@ -1,6 +1,8 @@
 export { default as Avatar } from './Avatar/Avatar';
+export { default as Alert } from './Alert/Alert';
 export { default as Button } from './Button/Button';
 export { default as Card } from './Card/Card';
+export { default as Checkbox } from './Checkbox/Checkbox';
 export { default as ConfirmDialog } from './ConfirmDialog/ConfirmDialog';
 export { default as DataTable } from './DataTable/DataTable';
 export { default as FormPanel } from './FormPanel/FormPanel';
