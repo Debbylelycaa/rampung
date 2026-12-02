@@ -44,6 +44,20 @@ class AuthTests(unittest.TestCase):
         data = {"nim": "1030124004", "email": "budi@student.telkomuniversity.ac.id", "password": "pendek"}
         self.assertEqual(self.client.post("/api/auth/activate", json=data).status_code, 400)
 
+    def test_activation_check_returns_name(self):
+        data = {"nim": "1030124004", "email": "budi@student.telkomuniversity.ac.id"}
+        response = self.client.post("/api/auth/activate/check", json=data)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["data"]["nama"], "Budi")
+
+    def test_activation_check_requires_matching_email(self):
+        data = {"nim": "1030124004", "email": "salah@student.telkomuniversity.ac.id"}
+        self.assertEqual(self.client.post("/api/auth/activate/check", json=data).status_code, 404)
+
+    def test_activation_check_rejects_active_account(self):
+        data = {"nim": "1030124002", "email": "andi@student.telkomuniversity.ac.id"}
+        self.assertEqual(self.client.post("/api/auth/activate/check", json=data).status_code, 409)
+
     def test_current_user_requires_token(self):
         self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
 
