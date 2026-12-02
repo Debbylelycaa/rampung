@@ -1,0 +1,45 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.light {
+  color: var(--color-white);
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 21px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--gradient-navy);
+  box-shadow: var(--button-shadow);
+  color: var(--color-white);
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  left: 30px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--color-blue-300);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+}
