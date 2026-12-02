@@ -1,0 +1,56 @@
+import { useId, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { cx } from '../../../utils/cx';
+import styles from './InputField.module.css';
+
+/**
+ * Field isian dengan label, ikon di sisi kiri, dan pesan error.
+ * Field bertipe password otomatis memiliki tombol untuk menampilkan atau menyembunyikan isi.
+ */
+export default function InputField({ label, icon: Icon, error, type = 'text', id, className, ...props }) {
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
+  const errorId = `${inputId}-error`;
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
+  const isPassword = type === 'password';
+  const inputType = isPassword && isPasswordVisible ? 'text' : type;
+
+  return (
+    <div className={cx(styles.field, className)}>
+      {label && (
+        <label htmlFor={inputId} className={styles.label}>
+          {label}
+        </label>
+      )}
+
+      <div className={cx(styles.control, error && styles.hasError)}>
+        {Icon && <Icon size={18} aria-hidden="true" className={styles.icon} />}
+        <input
+          id={inputId}
+          type={inputType}
+          className={styles.input}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
+          {...props}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            className={styles.toggle}
+            onClick={() => setIsPasswordVisible((visible) => !visible)}
+            aria-label={isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'}
+          >
+            {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        )}
+      </div>
+
+      {error && (
+        <p id={errorId} className={styles.error}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,35 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.belum {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral);
+}
+
+.sedang {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.siap {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.urgent {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.info {
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
+}

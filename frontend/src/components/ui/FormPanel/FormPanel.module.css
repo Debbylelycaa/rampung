@@ -1,0 +1,19 @@
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  background: var(--status-danger-bg);
+  font-size: 13px;
+  color: var(--status-danger);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: var(--space-1);
+}

@@ -1,0 +1,26 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 260px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--text-muted);
+}
+
+.searchBar:focus-within {
+  border-color: var(--color-blue-300);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-primary);
+}
