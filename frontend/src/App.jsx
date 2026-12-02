@@ -1,8 +1,35 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import AuthProvider from './context/AuthProvider';
+import ActivationPage from './pages/activation/ActivationPage';
+import DashboardPage from './pages/dashboard/DashboardPage';
+import LoginPage from './pages/login/LoginPage';
+import MataKuliahPage from './pages/mata-kuliah/MataKuliahPage';
+import NotFoundPage from './pages/not-found/NotFoundPage';
+import GuestRoute from './routes/GuestRoute';
+import ProtectedRoute from './routes/ProtectedRoute';
+
 export default function App() {
   return (
-    <main>
-      <h1>Rampung</h1>
-      <p className="text-muted">Plan it. Split it. Submit it.</p>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route element={<GuestRoute />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/activate" element={<ActivationPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
+            <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+          </Route>
+
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
