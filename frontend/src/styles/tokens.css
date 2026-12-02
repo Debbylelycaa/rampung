@@ -1,63 +1,63 @@
 :root {
   /* Warna utama dan aksen */
-  --warna-navy: #1f2a44;
-  --warna-navy-700: #2b3a5c;
-  --warna-biru-300: #8db4de;
-  --warna-biru-600: #3e6ea5;
-  --warna-biru-50: #e8f0fa;
+  --color-navy: #1f2a44;
+  --color-navy-700: #2b3a5c;
+  --color-blue-300: #8db4de;
+  --color-blue-600: #3e6ea5;
+  --color-blue-50: #e8f0fa;
 
   /* Permukaan dan garis */
-  --warna-putih: #ffffff;
-  --warna-input: #f4f7fb;
-  --warna-track: #e9eef5;
-  --warna-garis: #e3e8ef;
+  --color-white: #ffffff;
+  --color-input: #f4f7fb;
+  --color-track: #e9eef5;
+  --color-border: #e3e8ef;
 
   /* Teks */
-  --teks-utama: #1f2a44;
-  --teks-isi: #374151;
-  --teks-redup: #6b7280;
-  --teks-placeholder: #9aa4b2;
+  --text-primary: #1f2a44;
+  --text-body: #374151;
+  --text-muted: #6b7280;
+  --text-placeholder: #9aa4b2;
 
   /* Status */
-  --status-sukses: #23795a;
-  --status-sukses-bg: #e6f5ee;
-  --status-peringatan: #a86a17;
-  --status-peringatan-bg: #fbf1e2;
-  --status-bahaya: #b33a3a;
-  --status-bahaya-bg: #fbe7e7;
-  --status-netral: #5b6472;
-  --status-netral-bg: #f1f3f6;
+  --status-success: #23795a;
+  --status-success-bg: #e6f5ee;
+  --status-warning: #a86a17;
+  --status-warning-bg: #fbf1e2;
+  --status-danger: #b33a3a;
+  --status-danger-bg: #fbe7e7;
+  --status-neutral: #5b6472;
+  --status-neutral-bg: #f1f3f6;
 
   /* Gradasi latar belakang */
-  --blob-biru: #d6e6f7;
+  --blob-blue: #d6e6f7;
   --blob-lilac: #e7e2f6;
   --blob-mint: #ddeff0;
 
   /* Avatar */
-  --avatar-biru: #3e6ea5;
-  --avatar-ungu: #7c6fd6;
-  --avatar-hijau: #2f9e6e;
-  --avatar-kuning: #d9953a;
+  --avatar-blue: #3e6ea5;
+  --avatar-purple: #7c6fd6;
+  --avatar-green: #2f9e6e;
+  --avatar-amber: #d9953a;
 
   /* Tipografi */
-  --font-judul: 'Poppins', system-ui, sans-serif;
-  --font-isi: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 
   /* Radius sudut */
-  --radius-kartu: 20px;
+  --radius-card: 20px;
   --radius-input: 14px;
   --radius-pill: 999px;
 
-  /* Jarak kelipatan 8 piksel */
-  --jarak-1: 8px;
-  --jarak-2: 16px;
-  --jarak-3: 24px;
-  --jarak-4: 32px;
+  /* Jarak dengan kelipatan 8 piksel */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
 
   /* Efek kaca (glassmorphism) */
-  --kaca-isi: rgba(255, 255, 255, 0.72);
-  --kaca-garis: rgba(255, 255, 255, 0.9);
-  --kaca-blur: blur(18px);
-  --kaca-bayangan: 0 12px 32px rgba(31, 42, 68, 0.08);
-  --tombol-bayangan: 0 8px 18px rgba(31, 42, 68, 0.22);
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(18px);
+  --glass-shadow: 0 12px 32px rgba(31, 42, 68, 0.08);
+  --button-shadow: 0 8px 18px rgba(31, 42, 68, 0.22);
 }

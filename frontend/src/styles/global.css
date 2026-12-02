@@ -1,3 +1,4 @@
+/* Gaya dasar yang berlaku untuk seluruh halaman. */
 @import './tokens.css';
 
 *,
@@ -14,11 +15,11 @@ body,
 
 body {
   margin: 0;
-  font-family: var(--font-isi);
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
-  color: var(--teks-isi);
-  background: var(--warna-putih);
+  color: var(--text-body);
+  background: var(--color-white);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -29,7 +30,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(520px circle at 8% 4%, var(--blob-biru), transparent 70%),
+    radial-gradient(520px circle at 8% 4%, var(--blob-blue), transparent 70%),
     radial-gradient(460px circle at 96% 38%, var(--blob-lilac), transparent 70%),
     radial-gradient(420px circle at 40% 104%, var(--blob-mint), transparent 70%);
 }
@@ -38,10 +39,10 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-judul);
+  font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.25;
-  color: var(--teks-utama);
+  color: var(--text-primary);
 }
 
 h1 {
@@ -61,7 +62,7 @@ p {
 }
 
 a {
-  color: var(--warna-biru-600);
+  color: var(--color-blue-600);
   text-decoration: none;
 }
 
@@ -69,7 +70,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Elemen form mewarisi font halaman, bukan font bawaan browser. */
 button,
 input,
 select,
@@ -78,12 +78,11 @@ textarea {
   color: inherit;
 }
 
-/* Kelas utilitas teks */
-.teks-redup {
+.text-muted {
   font-size: 13px;
-  color: var(--teks-redup);
+  color: var(--text-muted);
 }
 
-.teks-bahaya {
-  color: var(--status-bahaya);
+.text-danger {
+  color: var(--status-danger);
 }

@@ -1,27 +1,29 @@
 import { API_URL } from '../config';
 
-const KUNCI_TOKEN = 'rampung.token';
+const TOKEN_KEY = 'rampung.token';
 
-export const EVENT_SESI_BERAKHIR = 'rampung:sesi-berakhir';
+// Event yang dikirim saat token ditolak server sehingga pengguna perlu login ulang.
+export const SESSION_EXPIRED_EVENT = 'rampung:session-expired';
 
-export const penyimpananToken = {
-  ambil() {
+// Akses localStorage dibungkus try/catch karena penyimpanan browser dapat diblokir.
+export const tokenStorage = {
+  get() {
     try {
-      return localStorage.getItem(KUNCI_TOKEN);
+      return localStorage.getItem(TOKEN_KEY);
     } catch {
       return null;
     }
   },
-  simpan(token) {
+  set(token) {
     try {
-      localStorage.setItem(KUNCI_TOKEN, token);
+      localStorage.setItem(TOKEN_KEY, token);
     } catch {
       // Token tetap berlaku selama tab terbuka walaupun gagal disimpan.
     }
   },
-  hapus() {
+  remove() {
     try {
-      localStorage.removeItem(KUNCI_TOKEN);
+      localStorage.removeItem(TOKEN_KEY);
     } catch {
       // Tidak ada yang perlu dihapus jika penyimpanan tidak dapat diakses.
     }
@@ -30,8 +32,8 @@ export const penyimpananToken = {
 
 // Error dari API yang membawa pesan siap tampil dan kode status HTTP.
 export class ApiError extends Error {
-  constructor(pesan, status) {
-    super(pesan);
+  constructor(message, status) {
+    super(message);
     this.name = 'ApiError';
     this.status = status;
   }
@@ -41,16 +43,16 @@ export class ApiError extends Error {
  * Mengirim request ke backend dan mengembalikan isi field data dari respons.
  * Seluruh kegagalan diubah menjadi ApiError agar penanganannya seragam di setiap halaman.
  */
-async function kirim(path, { method = 'GET', body } = {}) {
+async function request(path, { method = 'GET', body } = {}) {
   const headers = { 'Content-Type': 'application/json' };
-  const token = penyimpananToken.ambil();
+  const token = tokenStorage.get();
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  let respons;
+  let response;
   try {
-    respons = await fetch(`${API_URL}${path}`, {
+    response = await fetch(`${API_URL}${path}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -59,26 +61,26 @@ async function kirim(path, { method = 'GET', body } = {}) {
     throw new ApiError('Tidak dapat terhubung ke server. Periksa koneksi atau alamat backend.', 0);
   }
 
-  if (respons.status === 204) {
+  if (response.status === 204) {
     return null;
   }
 
-  const isi = await respons.json().catch(() => ({}));
+  const payload = await response.json().catch(() => ({}));
 
-  if (!respons.ok) {
-    if (respons.status === 401 && token) {
-      window.dispatchEvent(new Event(EVENT_SESI_BERAKHIR));
+  if (!response.ok) {
+    if (response.status === 401 && token) {
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     }
-    throw new ApiError(isi.pesan ?? 'Terjadi kesalahan. Silakan coba lagi.', respons.status);
+    throw new ApiError(payload.pesan ?? 'Terjadi kesalahan. Silakan coba lagi.', response.status);
   }
 
-  return isi.data;
+  return payload.data;
 }
 
 export const http = {
-  get: (path) => kirim(path),
-  post: (path, body) => kirim(path, { method: 'POST', body }),
-  put: (path, body) => kirim(path, { method: 'PUT', body }),
-  patch: (path, body) => kirim(path, { method: 'PATCH', body }),
-  delete: (path) => kirim(path, { method: 'DELETE' }),
+  get: (path) => request(path),
+  post: (path, body) => request(path, { method: 'POST', body }),
+  put: (path, body) => request(path, { method: 'PUT', body }),
+  patch: (path, body) => request(path, { method: 'PATCH', body }),
+  delete: (path) => request(path, { method: 'DELETE' }),
 };

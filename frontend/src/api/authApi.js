@@ -2,7 +2,7 @@ import { http } from './client';
 
 // Pemanggil endpoint autentikasi.
 export const authApi = {
-  masuk: (identitas, password) => http.post('/auth/masuk', { identitas, password }),
-  aktivasi: (data) => http.post('/auth/aktivasi', data),
-  ambilPenggunaAktif: () => http.get('/auth/saya'),
+  login: (identitas, password) => http.post('/auth/masuk', { identitas, password }),
+  activate: (data) => http.post('/auth/aktivasi', data),
+  getCurrentUser: () => http.get('/auth/saya'),
 };
