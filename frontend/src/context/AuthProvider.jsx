@@ -4,7 +4,6 @@ import { AuthContext } from "./authContext";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  // Status loading hanya aktif jika ada token tersimpan yang perlu diverifikasi ke server.
   const [isLoading, setIsLoading] = useState(() => tokenStorage.get() !== null);
 
   const logout = useCallback(() => {
@@ -12,7 +11,6 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  // Memulihkan sesi dari token tersimpan saat aplikasi pertama kali dibuka.
   useEffect(() => {
     if (tokenStorage.get() === null) {
       return undefined;
@@ -30,7 +28,6 @@ export default function AuthProvider({ children }) {
     };
   }, [logout]);
 
-  // Mengeluarkan pengguna secara otomatis ketika server menolak token.
   useEffect(() => {
     window.addEventListener(SESSION_EXPIRED_EVENT, logout);
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, logout);
