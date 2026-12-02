@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout } from './components/layout';
 import AuthProvider from './context/AuthProvider';
 import ActivationPage from './pages/activation/ActivationPage';
 import DashboardPage from './pages/dashboard/DashboardPage';
@@ -19,11 +20,13 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
-          </Route>
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
 
-          <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
-            <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+              <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
+                <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+              </Route>
+            </Route>
           </Route>
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

@@ -5,18 +5,22 @@ const TOKEN_KEY = 'rampung.token';
 // Event yang dikirim saat token ditolak server sehingga pengguna perlu login ulang.
 export const SESSION_EXPIRED_EVENT = 'rampung:session-expired';
 
-// Akses localStorage dibungkus try/catch karena penyimpanan browser dapat diblokir.
+/**
+ * Penyimpanan token login.
+ * Akses penyimpanan dibungkus try/catch karena penyimpanan browser dapat diblokir.
+ */
 export const tokenStorage = {
   get() {
     try {
-      return localStorage.getItem(TOKEN_KEY);
+      return localStorage.getItem(TOKEN_KEY) ?? sessionStorage.getItem(TOKEN_KEY);
     } catch {
       return null;
     }
   },
-  set(token) {
+  set(token, { remember = true } = {}) {
     try {
-      localStorage.setItem(TOKEN_KEY, token);
+      this.remove();
+      (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
     } catch {
       // Token tetap berlaku selama tab terbuka walaupun gagal disimpan.
     }
@@ -24,6 +28,7 @@ export const tokenStorage = {
   remove() {
     try {
       localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
     } catch {
       // Tidak ada yang perlu dihapus jika penyimpanan tidak dapat diakses.
     }

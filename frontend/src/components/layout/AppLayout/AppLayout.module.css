@@ -1,0 +1,15 @@
+.layout {
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 20px 40px 40px;
+}
+
+.content {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .layout {
+    padding: 12px 16px 32px;
+  }
+}

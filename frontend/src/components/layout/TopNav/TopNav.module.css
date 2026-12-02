@@ -1,0 +1,268 @@
+.topNav {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 72px;
+  padding: 0 14px 0 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: 36px;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+/* Menu utama */
+.menu {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy);
+  box-shadow: var(--button-shadow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.indicator[data-ready='true'] {
+  transition:
+    transform 350ms var(--ease-out),
+    width 350ms var(--ease-out),
+    opacity var(--duration-fast) ease;
+}
+
+.link {
+  position: relative;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-body);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+.link:not(.active):hover {
+  background: var(--color-input);
+}
+
+.active {
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+/* Notifikasi dan profil */
+.actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--surface-chip);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.notification:hover {
+  background: var(--color-white);
+}
+
+.userChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 49px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-chip);
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.userChip:hover {
+  background: var(--color-white);
+}
+
+.userChip[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.chevron {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.userText {
+  display: grid;
+}
+
+.userName {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.userRole {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.notification:focus-visible,
+.userChip:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 2px;
+}
+
+/* Panel melayang untuk notifikasi dan menu profil */
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  box-shadow: var(--glass-shadow);
+  transform-origin: top right;
+  animation: panelIn var(--duration-fast) var(--ease-out);
+}
+
+.panelTitle {
+  padding: 6px 8px 2px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.panel > .panelTitle + p {
+  padding: 0 8px 8px;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--status-danger);
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: var(--status-danger-bg);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+/* Navigasi bawah hanya tampil di layar kecil */
+.bottomNav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .userText,
+  .chevron {
+    display: none;
+  }
+
+  .userChip {
+    padding: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topNav {
+    height: 60px;
+    padding: 0 8px 0 14px;
+    border-radius: 30px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+
+  .bottomNav {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    background: var(--glass-fill);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+
+  .bottomLink {
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .bottomLink:hover {
+    text-decoration: none;
+  }
+
+  .bottomActive {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+}

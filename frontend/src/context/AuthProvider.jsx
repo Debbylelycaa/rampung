@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { authApi, SESSION_EXPIRED_EVENT, tokenStorage } from '../api';
-import { AuthContext } from './authContext';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { authApi, SESSION_EXPIRED_EVENT, tokenStorage } from "../api";
+import { AuthContext } from "./authContext";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -36,18 +36,21 @@ export default function AuthProvider({ children }) {
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, logout);
   }, [logout]);
 
-  const login = useCallback(async (identitas, password) => {
-    const result = await authApi.login(identitas, password);
-    tokenStorage.set(result.token);
-    setUser(result.user);
-    return result.user;
-  }, []);
+  const login = useCallback(
+    async (identitas, password, { remember = true } = {}) => {
+      const result = await authApi.login(identitas, password);
+      tokenStorage.set(result.token, { remember });
+      setUser(result.user);
+      return result.user;
+    },
+    [],
+  );
 
   const value = useMemo(
     () => ({
       user,
       isLoading,
-      isKetua: user?.peran === 'ketua',
+      isKetua: user?.peran === "ketua",
       login,
       logout,
     }),

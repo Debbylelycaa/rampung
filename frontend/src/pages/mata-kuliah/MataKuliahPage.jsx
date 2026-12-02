@@ -1,3 +1,5 @@
+import { PageHeader } from '../../components/layout';
+
 export default function MataKuliahPage() {
-  return <h1>Mata Kuliah</h1>;
+  return <PageHeader title="Mata Kuliah" subtitle="Kelola mata kuliah yang diikuti kelompok." />;
 }

@@ -1,15 +1,15 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 
-// Membatasi rute untuk pengguna yang belum login
 export default function GuestRoute() {
   const { user, isLoading } = useAuth();
+  const location = useLocation();
 
   if (isLoading) {
     return null;
   }
   if (user !== null) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={location.state?.from ?? '/dashboard'} replace />;
   }
   return <Outlet />;
 }
