@@ -1,22 +1,24 @@
-"""Data awal aplikasi hardcoded.
+"""Data awal aplikasi yang ditulis langsung di kode (hardcoded).
+
 Deadline dihitung relatif terhadap tanggal hari ini agar data contoh selalu aktif.
+Akun yang sudah aktif menggunakan password rampung123.
 """
 
 from datetime import date, timedelta
 
 from werkzeug.security import generate_password_hash
 
-PASSWORD_CONTOH = "rampung123"
+SAMPLE_PASSWORD = "rampung123"
 
 
-def _tanggal(selisih_hari: int) -> str:
+def _days_from_today(days: int) -> str:
     """Mengembalikan tanggal berformat YYYY-MM-DD yang berjarak sekian hari dari hari ini."""
-    return (date.today() + timedelta(days=selisih_hari)).isoformat()
+    return (date.today() + timedelta(days=days)).isoformat()
 
 
-def buat_data_awal() -> dict[str, list[dict]]:
+def build_seed_data() -> dict[str, list[dict]]:
     """Menyusun seluruh data awal per entitas."""
-    password_hash = generate_password_hash(PASSWORD_CONTOH)
+    password_hash = generate_password_hash(SAMPLE_PASSWORD)
 
     return {
         "kelompok": [
@@ -45,16 +47,16 @@ def buat_data_awal() -> dict[str, list[dict]]:
         ],
         "tugas": [
             {"id": 1, "kelompok_id": 1, "mata_kuliah_id": 1, "judul": "Tugas 9 – Dasar Komputasi Awan",
-             "deskripsi": "Ide aplikasi, use case, dan ilustrasi scaling.", "deadline": _tanggal(2),
+             "deskripsi": "Ide aplikasi, use case, dan ilustrasi scaling.", "deadline": _days_from_today(2),
              "format_file": ".docx", "tipe": "kelompok"},
             {"id": 2, "kelompok_id": 1, "mata_kuliah_id": 1, "judul": "Tugas 10 – Arsitektur Komputasi Awan",
-             "deskripsi": "Wireframe dan rancangan arsitektur.", "deadline": _tanggal(9),
+             "deskripsi": "Wireframe dan rancangan arsitektur.", "deadline": _days_from_today(9),
              "format_file": ".pdf", "tipe": "kelompok"},
             {"id": 3, "kelompok_id": 1, "mata_kuliah_id": 2, "judul": "Laporan Modul 5",
-             "deskripsi": "Laporan praktikum modul 5.", "deadline": _tanggal(11),
+             "deskripsi": "Laporan praktikum modul 5.", "deadline": _days_from_today(11),
              "format_file": ".pdf", "tipe": "kelompok"},
             {"id": 4, "kelompok_id": 1, "mata_kuliah_id": 3, "judul": "Proposal Proyek AI",
-             "deskripsi": "Proposal proyek akhir.", "deadline": _tanggal(16),
+             "deskripsi": "Proposal proyek akhir.", "deadline": _days_from_today(16),
              "format_file": ".pptx", "tipe": "kelompok"},
         ],
         # Kolom dicentang_oleh berisi id pengguna yang mencentang persyaratan.

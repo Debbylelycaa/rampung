@@ -3,57 +3,57 @@
 import unittest
 
 from app import create_app
-from app.data_awal import PASSWORD_CONTOH
+from app.seed_data import SAMPLE_PASSWORD
 
 
-class UjiAutentikasi(unittest.TestCase):
+class AuthTests(unittest.TestCase):
     def setUp(self):
         # Setiap pengujian memakai aplikasi baru sehingga data selalu kembali ke data awal.
-        self.klien = create_app({"TESTING": True}).test_client()
+        self.client = create_app({"TESTING": True}).test_client()
 
-    def masuk(self, identitas: str, password: str = PASSWORD_CONTOH):
-        return self.klien.post("/api/auth/masuk", json={"identitas": identitas, "password": password})
+    def login(self, identifier: str, password: str = SAMPLE_PASSWORD):
+        return self.client.post("/api/auth/login", json={"identitas": identifier, "password": password})
 
-    def test_masuk_dengan_nim_berhasil(self):
-        respons = self.masuk("1030125001")
-        self.assertEqual(respons.status_code, 200)
-        self.assertIn("token", respons.json["data"])
-        self.assertNotIn("password_hash", respons.json["data"]["pengguna"])
+    def test_login_with_nim_succeeds(self):
+        response = self.login("1030125001")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("token", response.json["data"])
+        self.assertNotIn("password_hash", response.json["data"]["user"])
 
-    def test_masuk_dengan_email_berhasil(self):
-        self.assertEqual(self.masuk("dira@student.telkomuniversity.ac.id").status_code, 200)
+    def test_login_with_email_succeeds(self):
+        self.assertEqual(self.login("dira@student.telkomuniversity.ac.id").status_code, 200)
 
-    def test_masuk_dengan_password_salah_ditolak(self):
-        self.assertEqual(self.masuk("1030125001", "salah").status_code, 401)
+    def test_login_with_wrong_password_is_rejected(self):
+        self.assertEqual(self.login("1030125001", "salah").status_code, 401)
 
-    def test_masuk_tanpa_isian_ditolak(self):
-        respons = self.klien.post("/api/auth/masuk", json={})
-        self.assertEqual(respons.status_code, 400)
-        self.assertIn("pesan", respons.json)
+    def test_login_without_fields_is_rejected(self):
+        response = self.client.post("/api/auth/login", json={})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("message", response.json)
 
-    def test_akun_belum_aktif_tidak_dapat_masuk(self):
-        self.assertEqual(self.masuk("1030124004").status_code, 401)
+    def test_inactive_account_cannot_login(self):
+        self.assertEqual(self.login("1030124004").status_code, 401)
 
-    def test_aktivasi_akun_lalu_masuk(self):
+    def test_activate_account_then_login(self):
         data = {"nim": "1030124004", "email": "budi@student.telkomuniversity.ac.id", "password": "budi12345"}
-        self.assertEqual(self.klien.post("/api/auth/aktivasi", json=data).status_code, 200)
-        self.assertEqual(self.klien.post("/api/auth/aktivasi", json=data).status_code, 409)
-        self.assertEqual(self.masuk("1030124004", "budi12345").status_code, 200)
+        self.assertEqual(self.client.post("/api/auth/activate", json=data).status_code, 200)
+        self.assertEqual(self.client.post("/api/auth/activate", json=data).status_code, 409)
+        self.assertEqual(self.login("1030124004", "budi12345").status_code, 200)
 
-    def test_aktivasi_dengan_password_pendek_ditolak(self):
+    def test_activate_with_short_password_is_rejected(self):
         data = {"nim": "1030124004", "email": "budi@student.telkomuniversity.ac.id", "password": "pendek"}
-        self.assertEqual(self.klien.post("/api/auth/aktivasi", json=data).status_code, 400)
+        self.assertEqual(self.client.post("/api/auth/activate", json=data).status_code, 400)
 
-    def test_data_pengguna_aktif_membutuhkan_token(self):
-        self.assertEqual(self.klien.get("/api/auth/saya").status_code, 401)
+    def test_current_user_requires_token(self):
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
 
-        token = self.masuk("1030125001").json["data"]["token"]
-        respons = self.klien.get("/api/auth/saya", headers={"Authorization": f"Bearer {token}"})
-        self.assertEqual(respons.json["data"]["nama"], "Dira")
+        token = self.login("1030125001").json["data"]["token"]
+        response = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+        self.assertEqual(response.json["data"]["nama"], "Dira")
 
-    def test_token_palsu_ditolak(self):
-        respons = self.klien.get("/api/auth/saya", headers={"Authorization": "Bearer token-palsu"})
-        self.assertEqual(respons.status_code, 401)
+    def test_invalid_token_is_rejected(self):
+        response = self.client.get("/api/auth/me", headers={"Authorization": "Bearer token-palsu"})
+        self.assertEqual(response.status_code, 401)
 
 
 if __name__ == "__main__":

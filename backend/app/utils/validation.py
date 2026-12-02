@@ -7,7 +7,7 @@ from flask import request
 from ..errors import ApiError
 
 
-def ambil_json() -> dict:
+def get_json_body() -> dict:
     """Mengambil body JSON dari request dan menganggap body kosong sebagai dictionary kosong."""
     data = request.get_json(silent=True)
     if data is None:
@@ -17,40 +17,40 @@ def ambil_json() -> dict:
     return data
 
 
-def teks_wajib(data: dict, nama_field: str, label: str) -> str:
+def required_text(data: dict, field: str, label: str) -> str:
     """Mengambil field teks yang wajib diisi tanpa spasi di awal dan akhir."""
-    nilai = str(data.get(nama_field) or "").strip()
-    if not nilai:
+    value = str(data.get(field) or "").strip()
+    if not value:
         raise ApiError(f"{label} wajib diisi.")
-    return nilai
+    return value
 
 
-def teks_opsional(data: dict, nama_field: str) -> str:
+def optional_text(data: dict, field: str) -> str:
     """Mengambil field teks yang boleh dikosongkan."""
-    return str(data.get(nama_field) or "").strip()
+    return str(data.get(field) or "").strip()
 
 
-def pilihan_wajib(data: dict, nama_field: str, label: str, pilihan: set[str]) -> str:
+def required_choice(data: dict, field: str, label: str, choices: set[str]) -> str:
     """Mengambil field yang nilainya harus salah satu dari pilihan yang tersedia."""
-    nilai = teks_wajib(data, nama_field, label)
-    if nilai not in pilihan:
-        raise ApiError(f"{label} harus salah satu dari: {', '.join(sorted(pilihan))}.")
-    return nilai
+    value = required_text(data, field, label)
+    if value not in choices:
+        raise ApiError(f"{label} harus salah satu dari {', '.join(sorted(choices))}.")
+    return value
 
 
-def tanggal_wajib(data: dict, nama_field: str, label: str) -> str:
+def required_date(data: dict, field: str, label: str) -> str:
     """Mengambil field tanggal berformat YYYY-MM-DD."""
-    nilai = teks_wajib(data, nama_field, label)
+    value = required_text(data, field, label)
     try:
-        date.fromisoformat(nilai)
+        date.fromisoformat(value)
     except ValueError as error:
         raise ApiError(f"{label} harus berformat YYYY-MM-DD.") from error
-    return nilai
+    return value
 
 
-def bilangan_wajib(data: dict, nama_field: str, label: str) -> int:
+def required_int(data: dict, field: str, label: str) -> int:
     """Mengambil field bilangan bulat."""
     try:
-        return int(data.get(nama_field))
+        return int(data.get(field))
     except (TypeError, ValueError) as error:
         raise ApiError(f"{label} wajib diisi dengan angka.") from error

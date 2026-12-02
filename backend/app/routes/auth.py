@@ -1,56 +1,51 @@
-"""Endpoint autentikasi."""
+"""Endpoint autentikasi untuk login, aktivasi akun, dan data pengguna yang sedang login."""
 
 from flask import Blueprint, g, jsonify
 
 from ..errors import ApiError
-from ..keamanan import buat_hash_password, buat_token, butuh_login, cocokkan_password
 from ..repositories import pengguna_repo
-from ..utils.validasi import ambil_json, teks_wajib
+from ..security import check_password, create_token, hash_password, login_required
+from ..utils.validation import get_json_body, required_text
 
 bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
-PANJANG_MINIMAL_PASSWORD = 8
+MIN_PASSWORD_LENGTH = 8
 
 
-@bp.post("/masuk")
-def masuk():
-    data = ambil_json()
-    identitas = teks_wajib(data, "identitas", "NIM atau email")
-    password = teks_wajib(data, "password", "Password")
+@bp.post("/login")
+def login():
+    data = get_json_body()
+    identifier = required_text(data, "identitas", "NIM atau email")
+    password = required_text(data, "password", "Password")
 
-    pengguna = pengguna_repo.cari_berdasarkan_identitas(identitas)
-    if pengguna is None or not cocokkan_password(pengguna["password_hash"], password):
+    user = pengguna_repo.find_by_identifier(identifier)
+    if user is None or not check_password(user["password_hash"], password):
         raise ApiError("NIM/email atau password salah.", 401)
 
-    return jsonify(
-        data={
-            "token": buat_token(pengguna["id"]),
-            "pengguna": pengguna_repo.ke_publik(pengguna),
-        }
-    )
+    return jsonify(data={"token": create_token(user["id"]), "user": pengguna_repo.to_public(user)})
 
 
-@bp.post("/aktivasi")
-def aktivasi():
+@bp.post("/activate")
+def activate():
     """Anggota yang sudah didaftarkan ketua membuat password untuk akunnya."""
-    data = ambil_json()
-    nim = teks_wajib(data, "nim", "NIM")
-    email = teks_wajib(data, "email", "Email")
-    password = teks_wajib(data, "password", "Password")
-    if len(password) < PANJANG_MINIMAL_PASSWORD:
-        raise ApiError(f"Password minimal {PANJANG_MINIMAL_PASSWORD} karakter.")
+    data = get_json_body()
+    nim = required_text(data, "nim", "NIM")
+    email = required_text(data, "email", "Email")
+    password = required_text(data, "password", "Password")
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise ApiError(f"Password minimal {MIN_PASSWORD_LENGTH} karakter.")
 
-    pengguna = pengguna_repo.cari_untuk_aktivasi(nim, email)
-    if pengguna is None:
+    user = pengguna_repo.find_for_activation(nim, email)
+    if user is None:
         raise ApiError("NIM dan email belum didaftarkan oleh ketua kelompok.", 404)
-    if pengguna["password_hash"] is not None:
-        raise ApiError("Akun ini sudah aktif. Silakan masuk.", 409)
+    if user["password_hash"] is not None:
+        raise ApiError("Akun ini sudah aktif. Silakan login.", 409)
 
-    pengguna_repo.atur_password(pengguna["id"], buat_hash_password(password))
-    return jsonify(data={"pesan": "Akun berhasil diaktifkan. Silakan masuk."})
+    pengguna_repo.set_password_hash(user["id"], hash_password(password))
+    return jsonify(data={"message": "Akun berhasil diaktifkan. Silakan login."})
 
 
-@bp.get("/saya")
-@butuh_login
-def pengguna_aktif():
-    return jsonify(data=g.pengguna)
+@bp.get("/me")
+@login_required
+def current_user():
+    return jsonify(data=g.user)

@@ -2,25 +2,25 @@
 
 from flask import Flask
 
-from . import penyimpanan
-from .config import muat_konfigurasi
-from .cors import aktifkan_cors
-from .errors import daftarkan_penanganan_error
-from .routes import daftarkan_blueprint
+from . import storage
+from .config import load_config
+from .cors import init_cors
+from .errors import register_error_handlers
+from .routes import register_blueprints
 
 
-def create_app(konfigurasi_tambahan: dict | None = None) -> Flask:
+def create_app(config_overrides: dict | None = None) -> Flask:
     """Membuat dan merakit instance aplikasi Flask."""
     app = Flask(__name__)
-    app.config.update(muat_konfigurasi())
-    if konfigurasi_tambahan:
-        app.config.update(konfigurasi_tambahan)
+    app.config.update(load_config())
+    if config_overrides:
+        app.config.update(config_overrides)
 
     # Mempertahankan urutan key JSON sesuai urutan penulisan.
     app.json.sort_keys = False
 
-    penyimpanan.init_app(app)
-    aktifkan_cors(app)
-    daftarkan_penanganan_error(app)
-    daftarkan_blueprint(app)
+    storage.init_app(app)
+    init_cors(app)
+    register_error_handlers(app)
+    register_blueprints(app)
     return app

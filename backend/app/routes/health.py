@@ -1,8 +1,8 @@
-"""Endpoint umum yang tidak memerlukan autentikasi."""
+"""Endpoint pemeriksaan kesehatan server."""
 
 from flask import Blueprint, jsonify
 
-bp = Blueprint("umum", __name__, url_prefix="/api")
+bp = Blueprint("health", __name__, url_prefix="/api")
 
 
 @bp.get("/health")

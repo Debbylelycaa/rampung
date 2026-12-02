@@ -2,65 +2,65 @@
 
 from flask import Blueprint, g, jsonify
 
-from ..errors import ApiError, TidakDitemukan
-from ..keamanan import butuh_login, khusus_ketua
+from ..errors import ApiError, NotFound
 from ..repositories import mata_kuliah_repo
-from ..utils.validasi import ambil_json, teks_wajib
+from ..security import ketua_required, login_required
+from ..utils.validation import get_json_body, required_text
 
 bp = Blueprint("mata_kuliah", __name__, url_prefix="/api/mata-kuliah")
 
 
-def _baca_form() -> dict:
+def _parse_form() -> dict:
     """Membaca dan memvalidasi isian form mata kuliah."""
-    data = ambil_json()
+    data = get_json_body()
     return {
-        "nama": teks_wajib(data, "nama", "Nama mata kuliah"),
-        "kode": teks_wajib(data, "kode", "Kode").upper(),
-        "kelas": teks_wajib(data, "kelas", "Kelas"),
-        "dosen": teks_wajib(data, "dosen", "Dosen pengampu"),
+        "nama": required_text(data, "nama", "Nama mata kuliah"),
+        "kode": required_text(data, "kode", "Kode").upper(),
+        "kelas": required_text(data, "kelas", "Kelas"),
+        "dosen": required_text(data, "dosen", "Dosen pengampu"),
     }
 
 
-def _pastikan_ada(mata_kuliah_id: int) -> None:
-    if mata_kuliah_repo.cari(mata_kuliah_id, g.pengguna["kelompok_id"]) is None:
-        raise TidakDitemukan("Mata kuliah tidak ditemukan.")
+def _ensure_exists(mata_kuliah_id: int) -> None:
+    if mata_kuliah_repo.get(mata_kuliah_id, g.user["kelompok_id"]) is None:
+        raise NotFound("Mata kuliah tidak ditemukan.")
 
 
-def _pastikan_kode_unik(kode: str, kecuali_id: int | None = None) -> None:
-    if mata_kuliah_repo.kode_terpakai(g.pengguna["kelompok_id"], kode, kecuali_id):
+def _ensure_unique_kode(kode: str, exclude_id: int | None = None) -> None:
+    if mata_kuliah_repo.is_kode_taken(g.user["kelompok_id"], kode, exclude_id):
         raise ApiError(f"Kode {kode} sudah dipakai mata kuliah lain.", 409)
 
 
 @bp.get("")
-@butuh_login
-def daftar():
-    return jsonify(data=mata_kuliah_repo.daftar(g.pengguna["kelompok_id"]))
+@login_required
+def list_mata_kuliah():
+    return jsonify(data=mata_kuliah_repo.list_by_kelompok(g.user["kelompok_id"]))
 
 
 @bp.post("")
-@butuh_login
-@khusus_ketua
-def tambah():
-    form = _baca_form()
-    _pastikan_kode_unik(form["kode"])
-    return jsonify(data=mata_kuliah_repo.tambah(g.pengguna["kelompok_id"], form)), 201
+@login_required
+@ketua_required
+def create_mata_kuliah():
+    form = _parse_form()
+    _ensure_unique_kode(form["kode"])
+    return jsonify(data=mata_kuliah_repo.create(g.user["kelompok_id"], form)), 201
 
 
 @bp.put("/<int:mata_kuliah_id>")
-@butuh_login
-@khusus_ketua
-def ubah(mata_kuliah_id: int):
-    _pastikan_ada(mata_kuliah_id)
-    form = _baca_form()
-    _pastikan_kode_unik(form["kode"], kecuali_id=mata_kuliah_id)
-    return jsonify(data=mata_kuliah_repo.ubah(mata_kuliah_id, form))
+@login_required
+@ketua_required
+def update_mata_kuliah(mata_kuliah_id: int):
+    _ensure_exists(mata_kuliah_id)
+    form = _parse_form()
+    _ensure_unique_kode(form["kode"], exclude_id=mata_kuliah_id)
+    return jsonify(data=mata_kuliah_repo.update(mata_kuliah_id, form))
 
 
 @bp.delete("/<int:mata_kuliah_id>")
-@butuh_login
-@khusus_ketua
-def hapus(mata_kuliah_id: int):
+@login_required
+@ketua_required
+def delete_mata_kuliah(mata_kuliah_id: int):
     """Menghapus mata kuliah beserta seluruh tugas di dalamnya."""
-    _pastikan_ada(mata_kuliah_id)
-    mata_kuliah_repo.hapus(mata_kuliah_id)
+    _ensure_exists(mata_kuliah_id)
+    mata_kuliah_repo.delete(mata_kuliah_id)
     return "", 204
