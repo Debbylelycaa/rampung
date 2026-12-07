@@ -18,6 +18,8 @@ export default function TiltCard({ className, children }) {
     const y = (event.clientY - rect.top) / rect.height - 0.5;
     card.style.setProperty('--tilt-x', `${(x * MAX_TILT * 2).toFixed(2)}deg`);
     card.style.setProperty('--tilt-y', `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
+    card.style.setProperty('--glare-x', `${((x + 0.5) * 100).toFixed(1)}%`);
+    card.style.setProperty('--glare-y', `${((y + 0.5) * 100).toFixed(1)}%`);
   };
 
   const handlePointerLeave = (event) => {
