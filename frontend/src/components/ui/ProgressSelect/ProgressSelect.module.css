@@ -1,0 +1,63 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 170px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--surface-icon);
+}
+
+.wrapper:focus-within {
+  border-color: var(--color-blue-600);
+}
+
+.select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 36px 0 30px;
+  border: 0;
+  outline: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dot {
+  position: absolute;
+  left: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.belum .dot {
+  background: var(--status-neutral);
+}
+
+.sedang .dot {
+  background: var(--status-warning);
+}
+
+.selesai .dot {
+  background: var(--status-success);
+}
+
+.chevron {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}

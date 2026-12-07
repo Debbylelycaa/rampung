@@ -21,6 +21,10 @@
   color: var(--text-primary);
 }
 
+.title:hover {
+  color: var(--color-blue-600);
+}
+
 .muted {
   font-size: 12.5px;
   font-weight: 400;
