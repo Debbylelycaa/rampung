@@ -1,0 +1,75 @@
+.alert {
+  margin-bottom: 18px;
+}
+
+/* Saat panel form terbuka, tabel dan panel tampil berdampingan. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.withPanel {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+/* Kartu tabel mengisi tinggi layar seperti desain agar navigasi halaman berada di bawah. */
+.tableCard {
+  min-height: calc(100vh - 236px);
+}
+
+.panel {
+  scroll-margin-top: 16px;
+  animation: panelIn var(--duration-base) var(--ease-out);
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.code {
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+/* Di layar sedang dan kecil, panel form dipindah ke atas tabel. */
+@media (max-width: 1100px) {
+  .withPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    order: -1;
+  }
+
+  .tableCard {
+    min-height: 0;
+  }
+}
