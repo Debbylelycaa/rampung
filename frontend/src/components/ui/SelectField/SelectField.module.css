@@ -22,6 +22,10 @@
   padding-left: 47px;
 }
 
+.empty {
+  color: var(--text-placeholder);
+}
+
 .select:disabled {
   color: var(--text-muted);
   cursor: not-allowed;

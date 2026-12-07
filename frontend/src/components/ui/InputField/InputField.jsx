@@ -7,7 +7,16 @@ import styles from './InputField.module.css';
  * Field isian dengan label, ikon di sisi kiri, dan pesan error.
  * Field bertipe password otomatis memiliki tombol untuk menampilkan atau menyembunyikan isi.
  */
-export default function InputField({ label, icon: Icon, error, type = 'text', id, className, ...props }) {
+export default function InputField({
+  label,
+  icon: Icon,
+  error,
+  type = 'text',
+  multiline = false,
+  id,
+  className,
+  ...props
+}) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
@@ -15,6 +24,13 @@ export default function InputField({ label, icon: Icon, error, type = 'text', id
 
   const isPassword = type === 'password';
   const inputType = isPassword && isPasswordVisible ? 'text' : type;
+
+  const handleClick = (event) => {
+    if (type === 'date') {
+      event.currentTarget.showPicker?.();
+    }
+    props.onClick?.(event);
+  };
 
   return (
     <div className={cx(styles.field, className)}>
@@ -24,16 +40,28 @@ export default function InputField({ label, icon: Icon, error, type = 'text', id
         </label>
       )}
 
-      <div className={cx(styles.control, error && styles.hasError)}>
+      <div className={cx(styles.control, multiline && styles.multiline, error && styles.hasError)}>
         {Icon && <Icon size={19} aria-hidden="true" className={styles.icon} />}
-        <input
-          id={inputId}
-          type={inputType}
-          className={styles.input}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          {...props}
-        />
+        {multiline ? (
+          <textarea
+            id={inputId}
+            rows={2}
+            className={styles.input}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            {...props}
+          />
+        ) : (
+          <input
+            id={inputId}
+            type={inputType}
+            className={styles.input}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            {...props}
+            onClick={handleClick}
+          />
+        )}
         {isPassword && (
           <button
             type="button"

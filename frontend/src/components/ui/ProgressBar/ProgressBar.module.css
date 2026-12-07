@@ -1,0 +1,14 @@
+.track {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-track);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-blue-300), var(--color-blue-600));
+  transition: width 500ms var(--ease-out);
+}

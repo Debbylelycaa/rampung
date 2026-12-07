@@ -8,7 +8,16 @@ import styles from './SelectField.module.css';
  * Pilihan dropdown dengan tampilan yang sama seperti InputField.
  * Elemen select asli tetap dipakai agar dapat diakses keyboard dan pembaca layar.
  */
-export default function SelectField({ label, icon: Icon, options, error, id, className, ...props }) {
+export default function SelectField({
+  label,
+  icon: Icon,
+  options,
+  placeholder,
+  error,
+  id,
+  className,
+  ...props
+}) {
   const generatedId = useId();
   const selectId = id ?? generatedId;
 
@@ -22,7 +31,17 @@ export default function SelectField({ label, icon: Icon, options, error, id, cla
 
       <div className={cx(fieldStyles.control, styles.control, error && fieldStyles.hasError)}>
         {Icon && <Icon size={19} aria-hidden="true" className={cx(fieldStyles.icon, styles.decoration)} />}
-        <select id={selectId} className={cx(styles.select, Icon && styles.withIcon)} aria-invalid={Boolean(error)} {...props}>
+        <select
+          id={selectId}
+          className={cx(styles.select, Icon && styles.withIcon, props.value === '' && styles.empty)}
+          aria-invalid={Boolean(error)}
+          {...props}
+        >
+          {placeholder && (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}

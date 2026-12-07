@@ -69,3 +69,30 @@
   font-size: 12px;
   color: var(--status-danger);
 }
+
+.multiline {
+  align-items: flex-start;
+  height: auto;
+  min-height: 52px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.multiline .icon {
+  margin-top: 2px;
+}
+
+.multiline .input {
+  padding: 0;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
+
+.input[type='date'] {
+  cursor: pointer;
+}
+
+.input::-webkit-calendar-picker-indicator {
+  display: none;
+}

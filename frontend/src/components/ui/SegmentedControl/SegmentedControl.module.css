@@ -1,0 +1,48 @@
+.field {
+  display: grid;
+  gap: 10px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.control {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-input);
+}
+
+.option {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--text-body);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 2px;
+}
+
+.active {
+  background: var(--color-navy);
+  box-shadow: var(--button-shadow);
+  font-weight: 500;
+  color: var(--color-white);
+}
