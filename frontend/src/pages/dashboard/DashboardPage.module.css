@@ -1,0 +1,334 @@
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+.loading {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.tableCard {
+  min-height: 100%;
+}
+
+/* Teks yang dipakai bersama */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stack {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+a.itemTitle:hover {
+  color: var(--color-blue-600);
+  text-decoration: none;
+}
+
+.muted {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.mutedLink {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.mutedLink:hover {
+  color: var(--color-blue-600);
+}
+
+.strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.urgent {
+  color: var(--status-danger);
+}
+
+.pending {
+  color: var(--status-warning);
+}
+
+/* Tabel */
+.progress {
+  display: grid;
+  gap: 6px;
+  width: 150px;
+}
+
+.progressLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.progressLabel .strong {
+  font-size: 12.5px;
+}
+
+.rowLink {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--text-muted);
+}
+
+.rowLink:hover {
+  background: var(--color-blue-50);
+  color: var(--text-primary);
+}
+
+.filterSelect {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-button);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.filterSelect select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.footerLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Kartu di kolom kanan */
+.sideCard {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.sideHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sideHeading {
+  font-size: 18px;
+}
+
+.manageLink {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.memberList {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memberRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.memberInfo {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.memberTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.checklistProgress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.checklist {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkItem {
+  width: 100%;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--surface-icon);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.checkItem:hover {
+  border-color: var(--color-blue-300);
+}
+
+/* Kartu sorotan tugas */
+.focusCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.focusThumb {
+  flex: none;
+  width: 120px;
+  height: 84px;
+  border-radius: 14px;
+}
+
+.focusInfo {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 240px;
+}
+
+.focusChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.chipDanger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.chipMuted {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral);
+}
+
+.chipInfo {
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
+}
+
+.focusTitle {
+  font-size: 20px;
+}
+
+.focusMetrics {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+}
+
+.focusMetrics dt {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.focusMetrics dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.focusBadge {
+  flex: none;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .focusCard > a {
+    width: 100%;
+  }
+}

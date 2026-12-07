@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ClipboardList, Pencil, Plus, Trash2 } from 'lucide-react';
 import { mataKuliahApi, tugasApi } from '../../api';
 import { ManageLayout, PageHeader } from '../../components/layout';
@@ -52,6 +53,8 @@ const pickFormValues = ({ mata_kuliah_id, judul, deadline, format_file, tipe, de
 export default function TugasPage() {
   const { isKetua } = useAuth();
   const toast = useToast();
+  const location = useLocation();
+  const [intent] = useState(() => location.state ?? {});
   const [items, setItems] = useState([]);
   const [mataKuliah, setMataKuliah] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -85,6 +88,12 @@ export default function TugasPage() {
         if (!ignore) {
           setItems(tugas);
           setMataKuliah(daftarMataKuliah);
+          const itemToEdit = tugas.find((item) => item.id === intent.editId);
+          if (itemToEdit) {
+            setEditor({ mode: 'edit', item: itemToEdit });
+          } else if (intent.create) {
+            setEditor({ mode: 'create' });
+          }
         }
       })
       .catch((error) => {
@@ -97,7 +106,7 @@ export default function TugasPage() {
     return () => {
       ignore = true;
     };
-  }, [toast]);
+  }, [toast, intent]);
 
   const handleSearch = (value) => {
     setQuery(value);
@@ -164,7 +173,9 @@ export default function TugasPage() {
         <div className={styles.lead}>
           <IconTile icon={ClipboardList} />
           <div className={styles.stack}>
-            <span className={styles.title}>{item.judul}</span>
+            <Link to={`/tugas/${item.id}`} className={styles.title}>
+              {item.judul}
+            </Link>
             <span className={styles.muted}>{item.mata_kuliah_nama}</span>
           </div>
         </div>

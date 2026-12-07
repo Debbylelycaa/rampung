@@ -46,3 +46,13 @@ export function describeDeadline(isoDate) {
   }
   return `${days} hari lagi`;
 }
+
+const dayMonthFormatter = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' });
+
+export function formatDayMonth(isoDate) {
+  return dayMonthFormatter.format(parseDate(isoDate));
+}
+
+export function shortTitle(title) {
+  return title.split(' – ')[0];
+}
