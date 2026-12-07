@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout';
 import AuthProvider from './context/AuthProvider';
+import ToastProvider from './context/ToastProvider';
 import ActivationPage from './pages/activation/ActivationPage';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import LoginPage from './pages/login/LoginPage';
@@ -13,28 +14,30 @@ import ProtectedRoute from './routes/ProtectedRoute';
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route element={<GuestRoute />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/activate" element={<ActivationPage />} />
-          </Route>
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
+            <Route element={<GuestRoute />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/activate" element={<ActivationPage />} />
+            </Route>
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppLayout />}>
+                <Route path="/dashboard" element={<DashboardPage />} />
 
-              <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
-                <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+                <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
+                  <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+                </Route>
               </Route>
             </Route>
-          </Route>
 
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </AuthProvider>
+            <Route path="/team" element={<TeamPage />} />
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

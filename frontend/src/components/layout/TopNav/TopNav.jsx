@@ -3,6 +3,7 @@ import { Bell, ChevronDown, LogOut } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ROLE_LABELS } from '../../../constants/roles';
 import { useAuth } from '../../../hooks/useAuth';
+import { useToast } from '../../../hooks/useToast';
 import { cx } from '../../../utils/cx';
 import Avatar from '../../ui/Avatar/Avatar';
 import Logo from '../Logo/Logo';
@@ -12,12 +13,18 @@ import styles from './TopNav.module.css';
 
 export default function TopNav() {
   const { user, logout } = useAuth();
+  const toast = useToast();
   const navItems = getVisibleNavItems(user.peran);
 
   const [openPanel, setOpenPanel] = useState(null);
   const actionsRef = useRef(null);
   const closePanel = useCallback(() => setOpenPanel(null), []);
   useDismiss(actionsRef, openPanel !== null, closePanel);
+
+  const handleLogout = () => {
+    logout();
+    toast.info('Kamu sudah keluar dari Rampung.');
+  };
 
   const togglePanel = (panel) => setOpenPanel((current) => (current === panel ? null : panel));
 
@@ -108,7 +115,7 @@ export default function TopNav() {
 
           {openPanel === 'profile' && (
             <div className={styles.panel} role="menu">
-              <button type="button" role="menuitem" className={styles.logout} onClick={logout}>
+              <button type="button" role="menuitem" className={styles.logout} onClick={handleLogout}>
                 <LogOut size={16} aria-hidden="true" />
                 Keluar
               </button>

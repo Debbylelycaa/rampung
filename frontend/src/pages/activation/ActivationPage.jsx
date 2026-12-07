@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../../api';
 import { AuthCard, AuthLayout } from '../../components/auth';
 import { Alert, Button, InputField } from '../../components/ui';
+import { useToast } from '../../hooks/useToast';
 import styles from './ActivationPage.module.css';
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -12,10 +13,10 @@ const INITIAL_FORM = { nim: '', email: '', password: '', confirmPassword: '' };
 
 export default function ActivationPage() {
   const navigate = useNavigate();
+  const toast = useToast();
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lookup, setLookup] = useState({ key: '', nama: '', isChecking: false });
 
@@ -33,14 +34,13 @@ export default function ActivationPage() {
       return;
     }
 
-    setServerError('');
     setLookup({ key, nama: '', isChecking: true });
     try {
       const { nama } = await authApi.checkActivation(nim, email);
       setLookup({ key, nama, isChecking: false });
     } catch (error) {
       setLookup({ key, nama: '', isChecking: false });
-      setServerError(error.message);
+      toast.error(error.message);
     }
   };
 
@@ -64,7 +64,6 @@ export default function ActivationPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setServerError('');
     if (!validate()) {
       return;
     }
@@ -72,12 +71,10 @@ export default function ActivationPage() {
     setIsSubmitting(true);
     try {
       await authApi.activate({ nim: form.nim.trim(), email: form.email.trim(), password: form.password });
-      navigate('/login', {
-        replace: true,
-        state: { message: 'Akun berhasil diaktifkan. Silakan login.', identitas: form.nim.trim() },
-      });
+      toast.success('Akun berhasil diaktifkan. Silakan login.');
+      navigate('/login', { replace: true, state: { identitas: form.nim.trim() } });
     } catch (error) {
-      setServerError(error.message);
+      toast.error(error.message);
       setIsSubmitting(false);
     }
   };
@@ -101,7 +98,6 @@ export default function ActivationPage() {
           <Alert variant="info">
             Gunakan NIM dan email yang sudah didaftarkan oleh ketua kelompok. Hubungi ketua jika datamu belum terdaftar.
           </Alert>
-          {serverError && <Alert variant="danger">{serverError}</Alert>}
 
           <div className={styles.row}>
             <InputField

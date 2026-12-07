@@ -18,7 +18,6 @@ const REQUIRED_MESSAGES = {
 export default function MataKuliahForm({ initialValues = EMPTY_MATA_KULIAH, isEdit = false, onSubmit, onCancel }) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
-  const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
@@ -41,7 +40,6 @@ export default function MataKuliahForm({ initialValues = EMPTY_MATA_KULIAH, isEd
   };
 
   const handleSubmit = async () => {
-    setServerError('');
     if (!validate()) {
       return;
     }
@@ -51,8 +49,7 @@ export default function MataKuliahForm({ initialValues = EMPTY_MATA_KULIAH, isEd
       const trimmed = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()]));
       // Setelah berhasil, halaman menutup panel sehingga state di sini tidak perlu diubah lagi.
       await onSubmit(trimmed);
-    } catch (error) {
-      setServerError(error.message);
+    } catch {
       setIsSubmitting(false);
     }
   };
@@ -67,7 +64,6 @@ export default function MataKuliahForm({ initialValues = EMPTY_MATA_KULIAH, isEd
       onSubmit={handleSubmit}
       onCancel={onCancel}
       isSubmitting={isSubmitting}
-      error={serverError}
     >
       <InputField
         label="Nama Mata Kuliah"

@@ -15,6 +15,7 @@ import {
   TableCard,
 } from '../../components/ui';
 import { usePagination } from '../../hooks/usePagination';
+import { useToast } from '../../hooks/useToast';
 import { cx } from '../../utils/cx';
 import MataKuliahForm from './MataKuliahForm';
 import styles from './MataKuliahPage.module.css';
@@ -44,9 +45,9 @@ export default function MataKuliahPage() {
   // Berisi null saat panel tertutup, atau objek mode create dan edit beserta data yang diedit.
   const [editor, setEditor] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [deleteError, setDeleteError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const panelRef = useRef(null);
+  const toast = useToast();
 
   const filteredItems = items.filter((item) => matchesQuery(item, query));
   const { page, pageCount, setPage, pageItems, rangeStart, rangeEnd } = usePagination(filteredItems, PAGE_SIZE);
@@ -56,12 +57,17 @@ export default function MataKuliahPage() {
     mataKuliahApi
       .list()
       .then((data) => !ignore && setItems(data))
-      .catch((error) => !ignore && setLoadError(error.message))
+      .catch((error) => {
+        if (!ignore) {
+          setLoadError(error.message);
+          toast.error(error.message);
+        }
+      })
       .finally(() => !ignore && setIsLoading(false));
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [toast]);
 
   // Di layar sempit panel berada di atas tabel, jadi halaman digulir agar form langsung terlihat.
   useEffect(() => {
@@ -76,19 +82,25 @@ export default function MataKuliahPage() {
   };
 
   const handleSubmit = async (values) => {
-    if (editor.mode === 'edit') {
-      const updated = await mataKuliahApi.update(editor.item.id, values);
-      setItems((current) => sortByNama(current.map((item) => (item.id === updated.id ? updated : item))));
-    } else {
-      const created = await mataKuliahApi.create(values);
-      setItems((current) => sortByNama([...current, created]));
+    try {
+      if (editor.mode === 'edit') {
+        const updated = await mataKuliahApi.update(editor.item.id, values);
+        setItems((current) => sortByNama(current.map((item) => (item.id === updated.id ? updated : item))));
+        toast.success(`${updated.nama} berhasil diperbarui.`);
+      } else {
+        const created = await mataKuliahApi.create(values);
+        setItems((current) => sortByNama([...current, created]));
+        toast.success(`${created.nama} berhasil ditambahkan.`);
+      }
+      setEditor(null);
+    } catch (error) {
+      toast.error(error.message);
+      throw error;
     }
-    setEditor(null);
   };
 
   const openDelete = (item) => {
     setEditor(null);
-    setDeleteError('');
     setDeleteTarget(item);
   };
 
@@ -97,10 +109,11 @@ export default function MataKuliahPage() {
     try {
       await mataKuliahApi.remove(deleteTarget.id);
       setItems((current) => current.filter((item) => item.id !== deleteTarget.id));
-      setDeleteTarget(null);
+      toast.success(`${deleteTarget.nama} berhasil dihapus.`);
     } catch (error) {
-      setDeleteError(error.message);
+      toast.error(error.message);
     } finally {
+      setDeleteTarget(null);
       setIsDeleting(false);
     }
   };
@@ -219,7 +232,7 @@ export default function MataKuliahPage() {
       <ConfirmDialog
         isOpen={deleteTarget !== null}
         title="Hapus mata kuliah?"
-        message={deleteError || deleteMessage}
+        message={deleteMessage}
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
         isProcessing={isDeleting}

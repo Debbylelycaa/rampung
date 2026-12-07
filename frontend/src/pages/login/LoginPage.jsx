@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AuthCard, AuthLayout } from '../../components/auth';
 import { Alert, Button, Checkbox, InputField } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
+import { useToast } from '../../hooks/useToast';
 import styles from './LoginPage.module.css';
 
 const NOTICES = {
@@ -13,16 +14,14 @@ const NOTICES = {
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const toast = useToast();
   const location = useLocation();
 
   const [form, setForm] = useState({ identitas: location.state?.identitas ?? '', password: '' });
   const [remember, setRemember] = useState(true);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [serverError, setServerError] = useState('');
   const [notice, setNotice] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const successMessage = location.state?.message;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -44,16 +43,16 @@ export default function LoginPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setServerError('');
     if (!validate()) {
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await login(form.identitas.trim(), form.password, { remember });
+      const loggedInUser = await login(form.identitas.trim(), form.password, { remember });
+      toast.success(`Selamat datang, ${loggedInUser.nama}!`);
     } catch (error) {
-      setServerError(error.message);
+      toast.error(error.message);
       setIsSubmitting(false);
     }
   };
@@ -76,8 +75,6 @@ export default function LoginPage() {
         }
       >
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          {successMessage && <Alert variant="success">{successMessage}</Alert>}
-          {serverError && <Alert variant="danger">{serverError}</Alert>}
 
           <InputField
             label="NIM atau Email"
