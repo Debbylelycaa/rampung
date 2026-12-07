@@ -6,6 +6,7 @@ import DashboardPage from './pages/dashboard/DashboardPage';
 import LoginPage from './pages/login/LoginPage';
 import MataKuliahPage from './pages/mata-kuliah/MataKuliahPage';
 import NotFoundPage from './pages/not-found/NotFoundPage';
+import TeamPage from './pages/team/TeamPage';
 import GuestRoute from './routes/GuestRoute';
 import ProtectedRoute from './routes/ProtectedRoute';
 
@@ -29,6 +30,7 @@ export default function App() {
             </Route>
           </Route>
 
+          <Route path="/team" element={<TeamPage />} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Logo from '../../layout/Logo/Logo';
 import AuthHero from '../AuthHero/AuthHero';
 import styles from './AuthLayout.module.css';
@@ -17,6 +18,9 @@ export default function AuthLayout({ heroOverline, heroDescription, children }) 
           <Logo />
         </div>
         {children}
+        <Link to="/team" className={styles.teamLink}>
+          Kenali tim pengembang Rampung
+        </Link>
       </main>
     </div>
   );

@@ -32,3 +32,9 @@
 .amber {
   background: var(--avatar-amber);
 }
+
+.large {
+  width: 72px;
+  height: 72px;
+  font-size: 26px;
+}

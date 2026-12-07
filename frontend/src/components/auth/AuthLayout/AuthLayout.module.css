@@ -25,6 +25,15 @@
   display: none;
 }
 
+.teamLink {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.teamLink:hover {
+  color: var(--text-primary);
+}
+
 @keyframes enterLeft {
   from {
     opacity: 0;
