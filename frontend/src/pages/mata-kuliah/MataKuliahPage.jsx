@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Book, Pencil, Plus, Trash2 } from 'lucide-react';
 import { mataKuliahApi } from '../../api';
-import { PageHeader } from '../../components/layout';
+import { ManageLayout, PageHeader } from '../../components/layout';
 import {
   Alert,
   Button,
@@ -16,7 +16,6 @@ import {
 } from '../../components/ui';
 import { usePagination } from '../../hooks/usePagination';
 import { useToast } from '../../hooks/useToast';
-import { cx } from '../../utils/cx';
 import MataKuliahForm from './MataKuliahForm';
 import styles from './MataKuliahPage.module.css';
 
@@ -46,7 +45,6 @@ export default function MataKuliahPage() {
   const [editor, setEditor] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const panelRef = useRef(null);
   const toast = useToast();
 
   const filteredItems = items.filter((item) => matchesQuery(item, query));
@@ -68,13 +66,6 @@ export default function MataKuliahPage() {
       ignore = true;
     };
   }, [toast]);
-
-  // Di layar sempit panel berada di atas tabel, jadi halaman digulir agar form langsung terlihat.
-  useEffect(() => {
-    if (editor) {
-      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }, [editor]);
 
   const handleSearch = (value) => {
     setQuery(value);
@@ -188,9 +179,21 @@ export default function MataKuliahPage() {
         </Alert>
       )}
 
-      <div className={cx(styles.main, editor && styles.withPanel)}>
+      <ManageLayout
+        panelKey={editor ? (editor.item?.id ?? 'create') : null}
+        panel={
+          editor && (
+            <MataKuliahForm
+              key={editor.mode === 'edit' ? editor.item.id : 'create'}
+              isEdit={editor.mode === 'edit'}
+              initialValues={editor.mode === 'edit' ? pickFormValues(editor.item) : undefined}
+              onSubmit={handleSubmit}
+              onCancel={() => setEditor(null)}
+            />
+          )
+        }
+      >
         <TableCard
-          className={styles.tableCard}
           title="Daftar Mata Kuliah"
           subtitle={`${items.length} mata kuliah terdaftar`}
           toolbar={<SearchBar value={query} onChange={handleSearch} placeholder="Cari mata kuliah" />}
@@ -215,19 +218,7 @@ export default function MataKuliahPage() {
             emptyMessage={query ? 'Mata kuliah yang dicari tidak ditemukan.' : 'Belum ada mata kuliah.'}
           />
         </TableCard>
-
-        {editor && (
-          <div ref={panelRef} className={styles.panel}>
-            <MataKuliahForm
-              key={editor.mode === 'edit' ? editor.item.id : 'create'}
-              isEdit={editor.mode === 'edit'}
-              initialValues={editor.mode === 'edit' ? pickFormValues(editor.item) : undefined}
-              onSubmit={handleSubmit}
-              onCancel={() => setEditor(null)}
-            />
-          </div>
-        )}
-      </div>
+      </ManageLayout>
 
       <ConfirmDialog
         isOpen={deleteTarget !== null}

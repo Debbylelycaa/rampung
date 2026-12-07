@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Trash2 } from 'lucide-react';
+import { cx } from '../../../utils/cx';
 import Button from '../Button/Button';
 import styles from './ConfirmDialog.module.css';
 
@@ -12,6 +13,9 @@ export default function ConfirmDialog({
   title,
   message,
   confirmLabel = 'Ya, Hapus',
+  processingLabel = 'Menghapus...',
+  icon: Icon = Trash2,
+  tone = 'danger',
   onConfirm,
   onCancel,
   isProcessing = false,
@@ -42,8 +46,8 @@ export default function ConfirmDialog({
         aria-labelledby="confirm-dialog-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <span className={styles.icon}>
-          <Trash2 size={26} aria-hidden="true" />
+        <span className={cx(styles.icon, styles[tone])}>
+          <Icon size={26} aria-hidden="true" />
         </span>
         <h2 id="confirm-dialog-title" className={styles.title}>{title}</h2>
         <p className={styles.message}>{message}</p>
@@ -51,8 +55,8 @@ export default function ConfirmDialog({
           <Button variant="secondary" onClick={onCancel} disabled={isProcessing}>
             Batal
           </Button>
-          <Button variant="danger" onClick={onConfirm} disabled={isProcessing}>
-            {isProcessing ? 'Menghapus...' : confirmLabel}
+          <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={onConfirm} disabled={isProcessing}>
+            {isProcessing ? processingLabel : confirmLabel}
           </Button>
         </div>
       </div>

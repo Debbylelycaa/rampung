@@ -11,5 +11,6 @@ export { default as IconTile } from './IconTile/IconTile';
 export { default as InputField } from './InputField/InputField';
 export { default as Pagination } from './Pagination/Pagination';
 export { default as SearchBar } from './SearchBar/SearchBar';
+export { default as SelectField } from './SelectField/SelectField';
 export { default as StatusBadge } from './StatusBadge/StatusBadge';
 export { default as TableCard } from './TableCard/TableCard';

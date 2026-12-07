@@ -1,8 +1,9 @@
-import { BookOpen, LayoutGrid } from 'lucide-react';
+import { BookOpen, LayoutGrid, Users } from 'lucide-react';
 
 export const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
   { to: '/mata-kuliah', label: 'Mata Kuliah', icon: BookOpen, roles: ['ketua'] },
+  { to: '/anggota', label: 'Anggota', icon: Users, roles: ['ketua'] },
 ];
 
 export function getVisibleNavItems(role) {

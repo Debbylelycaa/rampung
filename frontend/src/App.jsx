@@ -3,6 +3,7 @@ import { AppLayout } from './components/layout';
 import AuthProvider from './context/AuthProvider';
 import ToastProvider from './context/ToastProvider';
 import ActivationPage from './pages/activation/ActivationPage';
+import AnggotaPage from './pages/anggota/AnggotaPage';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import LoginPage from './pages/login/LoginPage';
 import MataKuliahPage from './pages/mata-kuliah/MataKuliahPage';
@@ -28,6 +29,7 @@ export default function App() {
 
                 <Route element={<ProtectedRoute allowedRoles={['ketua']} />}>
                   <Route path="/mata-kuliah" element={<MataKuliahPage />} />
+                  <Route path="/anggota" element={<AnggotaPage />} />
                 </Route>
               </Route>
             </Route>

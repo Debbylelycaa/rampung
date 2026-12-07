@@ -27,3 +27,12 @@
 .danger:hover {
   background: var(--status-danger-bg);
 }
+
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.iconButton:disabled:hover {
+  background: var(--surface-icon);
+}

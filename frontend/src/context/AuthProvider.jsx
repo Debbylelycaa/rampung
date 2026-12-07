@@ -49,6 +49,12 @@ export default function AuthProvider({ children }) {
     [],
   );
 
+  const refreshUser = useCallback(async () => {
+    const data = await authApi.getCurrentUser();
+    setUser(data);
+    return data;
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -56,8 +62,9 @@ export default function AuthProvider({ children }) {
       isKetua: user?.peran === "ketua",
       login,
       logout,
+      refreshUser,
     }),
-    [user, isLoading, login, logout],
+    [user, isLoading, login, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

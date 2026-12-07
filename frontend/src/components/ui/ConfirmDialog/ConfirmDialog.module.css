@@ -40,8 +40,16 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
+}
+
+.danger {
   background: var(--status-danger-bg);
   color: var(--status-danger);
+}
+
+.info {
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
 }
 
 .message {

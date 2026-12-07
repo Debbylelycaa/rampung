@@ -1,0 +1,50 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Saat panel form terbuka, tabel dan panel tampil berdampingan. */
+.withPanel {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+/* Tabel mengisi tinggi layar seperti desain agar navigasi halaman berada di bawah. */
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - 236px);
+}
+
+.content > * {
+  flex: 1;
+}
+
+.panel {
+  scroll-margin-top: 16px;
+  animation: panelIn var(--duration-base) var(--ease-out);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+/* Di layar sedang dan kecil, panel form dipindah ke atas tabel. */
+@media (max-width: 1100px) {
+  .withPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    order: -1;
+  }
+
+  .content {
+    min-height: 0;
+  }
+}

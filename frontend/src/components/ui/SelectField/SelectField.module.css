@@ -1,0 +1,38 @@
+.control {
+  position: relative;
+}
+
+/* Elemen select mengisi seluruh kotak agar area mana pun dapat diklik. */
+.select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 42px 0 16px;
+  border: 0;
+  outline: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+}
+
+.withIcon {
+  padding-left: 47px;
+}
+
+.select:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.decoration {
+  position: relative;
+  pointer-events: none;
+}
+
+.chevron {
+  margin-left: auto;
+  color: var(--text-muted);
+}
