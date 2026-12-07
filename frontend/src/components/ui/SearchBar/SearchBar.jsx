@@ -6,7 +6,7 @@ import styles from './SearchBar.module.css';
 export default function SearchBar({ value, onChange, placeholder = 'Cari', className, ...props }) {
   return (
     <label className={cx(styles.searchBar, className)}>
-      <Search size={16} aria-hidden="true" />
+      <Search size={17} aria-hidden="true" />
       <input
         type="search"
         value={value}

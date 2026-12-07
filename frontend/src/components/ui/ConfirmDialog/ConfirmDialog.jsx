@@ -43,9 +43,9 @@ export default function ConfirmDialog({
         onClick={(event) => event.stopPropagation()}
       >
         <span className={styles.icon}>
-          <Trash2 size={24} aria-hidden="true" />
+          <Trash2 size={26} aria-hidden="true" />
         </span>
-        <h2 id="confirm-dialog-title">{title}</h2>
+        <h2 id="confirm-dialog-title" className={styles.title}>{title}</h2>
         <p className={styles.message}>{message}</p>
         <div className={styles.actions}>
           <Button variant="secondary" onClick={onCancel} disabled={isProcessing}>

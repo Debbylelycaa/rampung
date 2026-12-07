@@ -1,0 +1,49 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 16px;
+}
+
+.heading {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 180px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.body {
+  flex: 1;
+}
+
+.footer {
+  padding: 14px 24px;
+  border-top: 1px solid rgba(31, 42, 68, 0.06);
+}
+
+@media (max-width: 560px) {
+  .header,
+  .footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

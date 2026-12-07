@@ -1,0 +1,28 @@
+.iconTile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.blue {
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
+}
+
+.green {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.amber {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.neutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral);
+}
